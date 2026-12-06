@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目 · 页边</title>
+<meta name="description" content="做过和在做的东西：个人站点、笔记整理、脚本工具。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">页边 <small>Marginalia</small></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="projects.html" aria-current="page">项目</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色" title="切换深浅色">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <h1>做过的，<em>在做的</em>。</h1>
+    <p>东西不多，胜在都是自己会用的。状态如实标注，不催不赶。</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>全部项目</h2>
+      <a href="index.html">← 回到首页</a>
+    </div>
+    <ul class="rows">
+      <li>
+        <a class="row" href="index.html">
+          <span class="idx">01</span>
+          <span>
+            <span class="title">本站 · 个人主页</span>
+            <span class="desc">三页静态站点：首页、项目、关于。零依赖，改内容只需编辑 HTML。</span>
+            <span class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">原生 JS</span></span>
+          </span>
+          <span class="meta">运行中</span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="about.html">
+          <span class="idx">02</span>
+          <span>
+            <span class="title">学习笔记整理</span>
+            <span class="desc">把散在备忘录、草稿纸、聊天记录里的东西收成一套可检索的笔记。</span>
+            <span class="tags"><span class="tag">Markdown</span><span class="tag">Python</span></span>
+          </span>
+          <span class="meta">进行中</span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="about.html">
+          <span class="idx">03</span>
+          <span>
+            <span class="title">小工具脚本集</span>
+            <span class="desc">文件重命名、批量转换、定时抓取——重复三次的事就写成脚本。</span>
+            <span class="tags"><span class="tag">Python</span><span class="tag">Shell</span></span>
+          </span>
+          <span class="meta">维护中</span>
+        </a>
+      </li>
+      <li>
+        <span class="row">
+          <span class="idx">04</span>
+          <span>
+            <span class="title">阅读清单</span>
+            <span class="desc">想读、在读、读完分开记，带一句自己的话。还没开始动手。</span>
+            <span class="tags"><span class="tag">筹备中</span></span>
+          </span>
+          <span class="meta">未开始</span>
+        </span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>感谢你的驻足。</p>
+    <p><a href="mailto:2301277093@qq.com">2301277093@qq.com</a></p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
