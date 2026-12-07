@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CascadeText from '../components/CascadeText.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const allPosts = await getCollection('posts');
+const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+---
+
+<BaseLayout title="页边 · 在页边写字" description="个人站点：文章、项目、刷题与复习。慢慢写，不追热点。">
+  <section class="hero wrap">
+    <h1><CascadeText text="在页边，" accent="写字" />。</h1>
+    <p>这里放一些做过的东西、没写完的想法，和还在路上的计划。不追热点，慢慢来。</p>
+  </section>
+
+  <div class="wrap">
+    <dl class="stats">
+      <div>
+        <dt>文章</dt>
+        <dd>{String(allPosts.length).padStart(2, '0')}</dd>
+      </div>
+      <div>
+        <dt>项目</dt>
+        <dd>04</dd>
+      </div>
+      <div>
+        <dt>始于</dt>
+        <dd>2022</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>近期文章</h2>
+      <a href={`${base}blog/`}>全部文章 →</a>
+    </div>
+    <ul class="rows">
+      {posts.map((post, i) => (
+        <li style={`--stagger-index:${i}`}>
+          <a class="row" href={`${base}posts/${post.id}/`}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <span class="title">{post.data.title}</span>
+              <span class="desc">{post.data.description}</span>
+            </span>
+            <span class="meta">{post.data.category}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>近期项目</h2>
+      <a href={`${base}projects/`}>全部项目 →</a>
+    </div>
+    <ul class="rows">
+      {projects.map((project, i) => (
+        <li style={`--stagger-index:${i + 3}`}>
+          <a class="row" href={`${base}projects/`}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <span class="title">{project.data.title}</span>
+              <span class="desc">{project.data.description}</span>
+            </span>
+            <span class="meta">{project.data.status}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>关于</h2>
+      <a href={`${base}about/`}>更多 →</a>
+    </div>
+    <p class="lede">
+      在做的事、在学的东西、代码之外的部分，都收在
+      <a class="inline-link" href={`${base}about/`}>关于</a> 那一页里。
+    </p>
+  </section>
+</BaseLayout>

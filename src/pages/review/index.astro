@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const categories = [
+  '计算机网络', '操作系统', '数据库', 'Java 基础', 'JVM', '并发编程',
+  'Spring', 'Redis', '消息队列', '分布式', '设计模式', '算法',
+];
+---
+
+<BaseLayout title="八股复习 · 页边" description="随机复习与模拟面试，标记掌握程度。">
+  <section class="hero wrap">
+    <h1>记不住，<em>就重来</em>。</h1>
+    <p>示例数据占位。154 题 / 18 个分类，支持随机复习与模拟面试。</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>复习卡片</h2>
+      <a href={`${base}`}>← 回到首页</a>
+    </div>
+
+    <div class="quiz-box" data-quiz-group data-quiz-card data-qid="1">
+      <div class="q">Q1 · TCP 三次握手的过程是什么？为什么不是两次？</div>
+      <p class="dim" style="font-size:.92rem">点击标记掌握程度（示例交互，仅存在前端）</p>
+      <div class="quiz-actions">
+        <button type="button" data-quiz-mark>不会</button>
+        <button type="button" data-quiz-mark>模糊</button>
+        <button type="button" data-quiz-mark>已掌握</button>
+        <button type="button" data-quiz-random>换一题 →</button>
+      </div>
+    </div>
+
+    <div class="cat-grid" style="margin-top:32px">
+      {categories.map((c, i) => (
+        <div class="cat-card" style={`--stagger-index:${i}`}>
+          <div class="name">{c}</div>
+          <div class="count">{6 + (i % 5)} 题</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+const chapters = [
+  { num: '01', title: 'JavaScript 基础', count: 12 },
+  { num: '02', title: 'JavaScript 进阶', count: 9 },
+  { num: '03', title: 'TypeScript', count: 8 },
+  { num: '04', title: 'Go 基础', count: 15 },
+  { num: '05', title: 'Go 并发', count: 10 },
+  { num: '06', title: '算法与数据结构', count: 20 },
+];
+---
+
+<BaseLayout title="刷题 · 页边" description="在浏览器里直接写代码，进度保存在本地。">
+  <section class="hero wrap">
+    <h1>写一遍，<em>才算会</em>。</h1>
+    <p>示例数据占位。共 6 章 74 题，代码在浏览器里跑，进度存本地。</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>章节</h2>
+      <a href={`${base}`}>← 回到首页</a>
+    </div>
+    <div class="chapter-list">
+      {chapters.map((ch, i) => (
+        <div class="chapter stagger" style={`--stagger-index:${i}`}>
+          <span class="num">{ch.num}</span>
+          <span>{ch.title}</span>
+          <span class="count">{ch.count} 题</span>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+
+<BaseLayout title="关于 · 页边" description="关于这个人：现在在做什么、在哪里能找到我、代码之外的部分。">
+  <section class="hero wrap">
+    <h1>关于<em>这个人</em>。</h1>
+    <p>名字写在页脚，剩下的都在下面三栏里。</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="cols">
+      <section>
+        <h2>现在</h2>
+        <p>在补基础：操作系统、计算机网络、数据库。学一点记一点，记不住了就回来看。</p>
+        <p>同时把手边重复的事写成脚本，能自动就不手动。</p>
+      </section>
+
+      <section>
+        <h2>链接</h2>
+        <ul class="plain-list">
+          <li><a href="https://github.com/1lxy2" rel="me noopener">GitHub</a><span class="k">代码</span></li>
+          <li><a href="mailto:2301277093@qq.com">邮箱</a><span class="k">联系</span></li>
+          <li><a href={`${base}projects/`}>项目</a><span class="k">作品</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>技术之外</h2>
+        <p>读书偏杂，看得慢。喜欢把书里划线的句子抄到纸上，抄完往往就不记得了，但抄的过程有用。</p>
+        <p>也跑步，断断续续。天气好的时候会绕着河边走一圈。</p>
+      </section>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule" /></div>
+
+  <section class="section wrap">
+    <p class="lede dim">
+      这个站点是手写的：静态生成、没有数据库、没有追踪脚本。速度就是它全部的心机。
+    </p>
+  </section>
+</BaseLayout>

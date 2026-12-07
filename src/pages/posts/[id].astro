@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const sorted = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return sorted.map((post, i) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prev: sorted[i + 1] ?? null,
+      next: sorted[i - 1] ?? null,
+    },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={`${post.data.title} · 页边`} description={post.data.description} showProgress={true}>
+  <article>
+    <header class="post-head wrap">
+      <div class="breadcrumb">
+        <a href={`${base}`}>首页</a> / <a href={`${base}blog/`}>文章</a> / {post.data.category}
+      </div>
+      <h1>{post.data.title}</h1>
+      <div class="post-meta">
+        <span>{fmt(post.data.date)}</span>
+        <span>约 {post.data.readingTime} 分钟</span>
+        <span>{post.data.category}</span>
+        {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+      </div>
+    </header>
+
+    <div class="post-layout wrap">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <aside class="toc" aria-label="目录">
+        <h2>目录</h2>
+        <ul>
+          {headings
+            .filter((h) => h.depth <= 3)
+            .map((h) => (
+              <li class={h.depth === 3 ? 'toc-sub' : ''}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+        </ul>
+      </aside>
+    </div>
+
+    <nav class="post-nav wrap" aria-label="上下篇">
+      {prev ? (
+        <a href={`${base}posts/${prev.id}/`}>
+          <span class="dir">← 上一篇</span>
+          {prev.data.title}
+        </a>
+      ) : <span></span>}
+      {next && (
+        <a class="next" href={`${base}posts/${next.id}/`}>
+          <span class="dir">下一篇 →</span>
+          {next.data.title}
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>

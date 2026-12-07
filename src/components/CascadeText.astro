@@ -1,0 +1,23 @@
+---
+interface Props {
+  text: string;
+  accent?: string;
+}
+
+const { text, accent } = Astro.props;
+const chars = Array.from(text);
+const accentChars = accent ? Array.from(accent) : [];
+---
+
+<span class="cascade-text" aria-label={`${text}${accent ?? ''}`}>
+  {chars.map((ch, i) => (
+    <span class="cascade-text__char" style={`--enter-delay:${i * 45}ms;--exit-delay:${i * 12}ms`} aria-hidden="true">
+      <span>{ch === ' ' ? '\u00a0' : ch}</span>
+    </span>
+  ))}
+  {accentChars.map((ch, i) => (
+    <span class="cascade-text__char" style={`--enter-delay:${(chars.length + i) * 45}ms;--exit-delay:${(chars.length + i) * 12}ms`} aria-hidden="true">
+      <span style="color:var(--accent)">{ch}</span>
+    </span>
+  ))}
+</span>
