@@ -16,6 +16,8 @@ const {
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const pagePath = Astro.url.pathname.replace(base, '').replace(/^\//, '').replace(/\/$/, '');
+const isHome = pagePath === '';
 ---
 
 <!doctype html>
@@ -27,6 +29,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
   <meta name="description" content={description} />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="canonical" href={`https://1lxy2.github.io${Astro.url.pathname}`} />
   <script is:inline>
     (function () {
@@ -37,7 +42,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
     })();
   </script>
 </head>
-<body>
+<body class={isHome ? 'home-page' : undefined}>
   <div class="ambient" aria-hidden="true">
     <canvas class="grid-canvas"></canvas>
     <div class="blob blob--one"></div>

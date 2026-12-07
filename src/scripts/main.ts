@@ -65,19 +65,43 @@ function initStage() {
   const stage = document.querySelector<HTMLElement>('[data-stage]');
   if (!stage) return;
 
-  const buttons = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-mood-btn]'));
+  const video = stage.querySelector<HTMLVideoElement>('[data-stage-video]');
 
-  buttons.forEach((btn, i) => {
-    btn.addEventListener('click', () => {
-      buttons.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-pressed', 'true');
-      stage.setAttribute('data-mood', String(i));
+  if (video) {
+    const source = video.dataset.src;
+    if (source) {
+      fetch(source)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Video preload failed: ${response.status}`);
+          return response.blob();
+        })
+        .then((blob) => {
+          video.src = URL.createObjectURL(blob);
+          return video.play();
+        })
+        .catch(() => {
+          if (video.src !== source) video.src = source;
+        void video.play().catch(() => undefined);
+        });
+    }
+  }
+
+  const revealItems = Array.from(stage.querySelectorAll<HTMLElement>('[data-stage-reveal]'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      (entry.target as HTMLElement).classList.add('is-visible');
+      observer.unobserve(entry.target);
     });
-  });
+  }, { threshold: 0.35 });
+
+  revealItems.forEach((item) => observer.observe(item));
 }
 
 function initHeader() {

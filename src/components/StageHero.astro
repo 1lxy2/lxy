@@ -1,57 +1,38 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-
-const moods = [
-  { num: '01', label: '雾' },
-  { num: '02', label: '网格' },
-  { num: '03', label: '光' },
-];
+const gridVideo = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260629_032424_3c9c2a9d-807b-4482-80e6-dd6d9dfd4545.mp4';
 ---
 
-<section class="stage" data-stage data-mood="0" aria-labelledby="stage-name">
-  <div class="stage__bg" aria-hidden="true">
-    <div class="stage__layer stage__layer--one"></div>
-    <div class="stage__layer stage__layer--two"></div>
-    <div class="stage__layer stage__layer--three"></div>
-    <div class="stage__grain"></div>
-    <div class="stage__vignette"></div>
+<section class="stage" data-stage aria-labelledby="stage-name">
+  <div class="stage__media" aria-hidden="true">
+    <video
+      class="stage__video is-active"
+      data-stage-video
+      data-src={gridVideo}
+      src={gridVideo}
+      autoplay
+      muted
+      playsinline
+      loop
+      preload="auto"
+    ></video>
+    <div class="stage__overlay"></div>
   </div>
+  <div class="stage__transition" aria-hidden="true"></div>
 
   <div class="stage__inner">
-    <div class="stage__top">
-      <div class="stage__switcher" role="group" aria-label="切换首屏氛围">
-        {moods.map((mood, i) => (
-          <button
-            class={`stage__switch${i === 0 ? ' is-active' : ''}`}
-            type="button"
-            data-mood-btn
-            aria-pressed={i === 0 ? 'true' : 'false'}
-          >
-            <span class="stage__num">{mood.num}</span>
-            <span class="stage__slash" aria-hidden="true">/</span>
-            <span>{mood.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <p class="stage__status">
-        <span class="stage__dot" aria-hidden="true"></span>
-        <span>可接新项目</span>
-      </p>
-    </div>
-
     <div class="stage__bottom">
-      <h1 class="stage__name" id="stage-name">
+      <h1 class="stage__name" id="stage-name" data-stage-reveal="up">
         <span class="stage__name-text">刘学英</span><em aria-hidden="true">.</em>
         <span class="sr-only">刘学英，个人作品集。</span>
       </h1>
 
       <div class="stage__aside">
-        <p class="stage__intro">
-          在补基础，也在写东西。这里放做过的项目、没写完的想法，和还在路上的计划。
+        <p class="stage__intro" data-stage-reveal="right">
+          我用代码梳理想法，也用文字记录成长。这里收录做过的项目、持续学习的技术，以及仍在发生的探索。
         </p>
-        <a class="stage__cta" href={`${base}projects/`}>
-          <span>开始看看</span>
+        <a class="stage__cta" href={`${base}projects/`} data-stage-reveal="right">
+          <span>查看项目</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
