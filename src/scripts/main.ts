@@ -92,19 +92,21 @@ function initHeader() {
 
   const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   if (!toggle) return;
+  const label = toggle.querySelector<HTMLElement>('.menu-toggle__text');
 
-  toggle.addEventListener('click', () => {
-    const open = header.classList.toggle('menu-open');
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    if (label) label.textContent = open ? '关闭' : '菜单';
+  };
+
+  toggle.addEventListener('click', () => {
+    setOpen(!header.classList.contains('menu-open'));
   });
 
   header.querySelectorAll<HTMLAnchorElement>('.mobile-panel a').forEach((a) => {
-    a.addEventListener('click', () => {
-      header.classList.remove('menu-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', '打开菜单');
-    });
+    a.addEventListener('click', () => setOpen(false));
   });
 }
 
