@@ -291,6 +291,135 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ============ 首页毛绒角色 Hero ============ */
+.hero--plush {
+  position: relative;
+  padding: 56px 0 40px;
+  margin-bottom: 16px;
+  isolation: isolate;
+}
+
+.hero--plush::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(58% 82% at 78% 42%, rgba(190, 168, 255, .58), transparent 70%),
+    radial-gradient(45% 60% at 12% 88%, rgba(255, 199, 224, .38), transparent 70%),
+    linear-gradient(135deg, #fcfbff 0%, #f1ecff 100%);
+}
+
+[data-theme="dark"] .hero--plush::before {
+  background:
+    radial-gradient(58% 82% at 78% 42%, rgba(123, 96, 200, .35), transparent 70%),
+    radial-gradient(45% 60% at 12% 88%, rgba(190, 100, 150, .2), transparent 70%),
+    linear-gradient(135deg, #1b1826 0%, #241f38 100%);
+}
+
+.hero-plush__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 40px;
+  min-height: 420px;
+}
+
+.hero-plush__copy { position: relative; z-index: 2; }
+.hero-plush__copy h1 { max-width: 560px; }
+.hero-plush__copy p { max-width: 480px; }
+
+.hero-plush__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.plush-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: #8a6ce8;
+  box-shadow: 0 8px 20px rgba(138, 108, 232, .25);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.plush-btn:hover {
+  transform: translateY(-2px);
+  background: #7a5cd8;
+  box-shadow: 0 12px 26px rgba(138, 108, 232, .32);
+}
+.plush-btn--ghost {
+  color: #6d54c4;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(138, 108, 232, .35);
+  box-shadow: none;
+}
+[data-theme="dark"] .plush-btn--ghost {
+  color: #cbb8ff;
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(190, 168, 255, .35);
+}
+
+.hero-plush__art {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(109, 84, 196, .18);
+}
+
+.plush-halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%);
+}
+
+.plush-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: left top;
+  animation: plush-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes plush-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1.2deg); }
+}
+
+.plush-star {
+  position: absolute;
+  z-index: 2;
+  color: #9b7cf0;
+  font-size: 20px;
+  line-height: 1;
+  animation: star-twinkle 3.2s ease-in-out infinite;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, .6);
+}
+.plush-star--1 { top: 12%; right: 9%; animation-delay: 0s; }
+.plush-star--2 { bottom: 22%; left: 6%; font-size: 14px; animation-delay: .8s; }
+.plush-star--3 { top: 46%; right: 4%; font-size: 12px; animation-delay: 1.6s; }
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: .35; transform: scale(.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+}
+
 /* ============ 数据面板 ============ */
 .stats {
   display: grid;
@@ -596,6 +725,35 @@ body {
 .post-nav .dir { font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 6px; }
 .post-nav .next { text-align: right; }
 
+/* ============ 关于页头像 ============ */
+.about-hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.about-avatar {
+  position: relative;
+  flex: 0 0 128px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(190, 168, 255, .5);
+  box-shadow: 0 10px 30px rgba(109, 84, 196, .18);
+}
+
+.about-avatar img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: left top;
+}
+
 /* ============ 三栏 ============ */
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .cols h2 { font-size: 1.1rem; margin: 0 0 16px; color: var(--accent); }
@@ -616,6 +774,12 @@ body {
 
 /* ============ 响应式 ============ */
 @media (max-width: 720px) {
+  .hero--plush { padding: 28px 0 24px; }
+  .hero-plush__inner { grid-template-columns: 1fr; gap: 24px; min-height: 0; }
+  .hero-plush__art { max-width: 340px; order: -1; }
+  .hero-plush__actions { margin-top: 24px; }
+  .about-hero__inner { flex-direction: column-reverse; align-items: flex-start; }
+  .about-avatar { flex-basis: 96px; width: 96px; height: 96px; }
   .post-layout { grid-template-columns: 1fr; gap: 32px; }
   .toc { display: none; }
   .cols { grid-template-columns: 1fr; gap: 28px; }

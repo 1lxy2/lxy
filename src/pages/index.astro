@@ -10,9 +10,24 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <BaseLayout title="刘学英 · 个人主页" description="个人站点：文章与项目。慢慢写，不追热点。">
-  <section class="hero wrap">
-    <h1><CascadeText text="你好，我是" accent="刘学英" />。</h1>
-    <p>这里放一些做过的东西、没写完的想法，和还在路上的计划。不追热点，慢慢来。</p>
+  <section class="hero hero--plush">
+    <div class="hero-plush__inner wrap">
+      <div class="hero-plush__copy">
+        <h1><CascadeText text="你好，我是" accent="刘学英" />。</h1>
+        <p>这里放一些做过的东西、没写完的想法，和还在路上的计划。不追热点，慢慢来。</p>
+        <div class="hero-plush__actions">
+          <a class="plush-btn" href={`${base}projects/`}>看看作品</a>
+          <a class="plush-btn plush-btn--ghost" href={`${base}about/`}>关于我</a>
+        </div>
+      </div>
+      <div class="hero-plush__art" aria-hidden="true">
+        <div class="plush-halo"></div>
+        <img class="plush-img" src={`${base}hero-plush.png`} alt="" />
+        <span class="plush-star plush-star--1">✳</span>
+        <span class="plush-star plush-star--2">✦</span>
+        <span class="plush-star plush-star--3">✳</span>
+      </div>
+    </div>
   </section>
 
   <div class="wrap">
