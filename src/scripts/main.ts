@@ -145,7 +145,7 @@ function initNavCursor() {
 function initSpotlight() {
   const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   if (coarse) return;
-  document.querySelectorAll<HTMLElement>('.row, .cat-card').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.row').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const rect = el.getBoundingClientRect();
       el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);

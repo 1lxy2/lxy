@@ -596,64 +596,6 @@ body {
 .post-nav .dir { font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 6px; }
 .post-nav .next { text-align: right; }
 
-/* ============ 分类标签云 ============ */
-.cat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 14px;
-}
-.cat-card {
-  display: block;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
-  color: var(--text);
-  background: var(--bg-alt);
-  transition: border-color .2s, transform .2s;
-}
-.cat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.cat-card .name { font-size: 1.1rem; font-weight: 600; color: var(--accent); }
-.cat-card .count { font-size: 13px; color: var(--text-dim); }
-
-/* ============ 刷题/复习卡片 ============ */
-.chapter-list { display: grid; gap: 12px; }
-.chapter {
-  display: grid;
-  grid-template-columns: 48px 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-alt);
-}
-.chapter .num { font-family: var(--font-mono); color: var(--accent); }
-.chapter .count { font-size: 13px; color: var(--text-dim); }
-
-.quiz-box {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-alt);
-  padding: 32px;
-  margin: 24px 0;
-}
-.quiz-box .q { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; }
-.quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.quiz-actions button {
-  font-family: inherit;
-  font-size: 13px;
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color .2s, color .2s;
-}
-.quiz-actions button:hover { border-color: var(--accent); color: var(--accent); }
-.quiz-actions button.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-
 /* ============ 三栏 ============ */
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .cols h2 { font-size: 1.1rem; margin: 0 0 16px; color: var(--accent); }

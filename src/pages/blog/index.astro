@@ -6,8 +6,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const categories = [...new Set(posts.map((p) => p.data.category))];
-
 const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, ' / ');
 ---
 
@@ -21,12 +19,6 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, ' / ');
     <div class="section-head">
       <h2>全部文章</h2>
       <a href={`${base}`}>← 回到首页</a>
-    </div>
-
-    <div class="tags" style="margin-bottom:24px">
-      {categories.map((c) => (
-        <a class="tag" href={`${base}categories/#${encodeURIComponent(c)}`} style="text-decoration:none">{c}</a>
-      ))}
     </div>
 
     <ul class="rows">
