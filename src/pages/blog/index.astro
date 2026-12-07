@@ -11,7 +11,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
 const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, ' / ');
 ---
 
-<BaseLayout title="文章 · 页边" description="所有文章，按时间排列。">
+<BaseLayout title="文章 · 刘学英" description="所有文章，按时间排列。">
   <section class="hero wrap">
     <h1>写过的，<em>还在写的</em>。</h1>
     <p>共 {posts.length} 篇。按时间倒序，想起什么就写什么。</p>

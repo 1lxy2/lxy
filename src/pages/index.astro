@@ -9,9 +9,9 @@ const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueO
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 
-<BaseLayout title="页边 · 在页边写字" description="个人站点：文章、项目、刷题与复习。慢慢写，不追热点。">
+<BaseLayout title="刘学英 · 个人主页" description="个人站点：文章、项目、刷题与复习。慢慢写，不追热点。">
   <section class="hero wrap">
-    <h1><CascadeText text="在页边，" accent="写字" />。</h1>
+    <h1><CascadeText text="你好，我是" accent="刘学英" />。</h1>
     <p>这里放一些做过的东西、没写完的想法，和还在路上的计划。不追热点，慢慢来。</p>
   </section>
 
