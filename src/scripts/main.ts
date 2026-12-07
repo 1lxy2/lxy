@@ -40,6 +40,74 @@ function initTheme() {
   });
 }
 
+function initClock() {
+  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-clock]'));
+  if (!els.length) return;
+
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Shanghai',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+
+  const tick = () => {
+    const text = `CST ${fmt.format(new Date())}`;
+    els.forEach((el) => { el.textContent = text; });
+  };
+
+  tick();
+  window.setInterval(tick, 1000);
+}
+
+function initStage() {
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  if (!stage) return;
+
+  const buttons = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-mood-btn]'));
+
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      stage.setAttribute('data-mood', String(i));
+    });
+  });
+}
+
+function initHeader() {
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  if (!header) return;
+
+  const onScroll = () => {
+    header.classList.toggle('is-solid', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  if (!toggle) return;
+
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+
+  header.querySelectorAll<HTMLAnchorElement>('.mobile-panel a').forEach((a) => {
+    a.addEventListener('click', () => {
+      header.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', '打开菜单');
+    });
+  });
+}
+
 function initGrid() {
   const canvas = document.querySelector<HTMLCanvasElement>('.grid-canvas');
   if (!canvas) return;
@@ -239,6 +307,9 @@ function initQuiz() {
 
 function boot() {
   initTheme();
+  initClock();
+  initStage();
+  initHeader();
   initGrid();
   initNavCursor();
   initSpotlight();

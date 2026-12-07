@@ -1,28 +1,43 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const path = Astro.url.pathname.replace(base, '').replace(/^\//, '').replace(/\/$/, '');
+const isHome = path === '';
 
 const links = [
-  { href: `${base}`, label: '首页', key: '' },
   { href: `${base}blog/`, label: '文章', key: 'blog' },
   { href: `${base}projects/`, label: '项目', key: 'projects' },
   { href: `${base}about/`, label: '关于', key: 'about' },
+  { href: 'mailto:2301277093@qq.com', label: '联系', key: 'contact' },
 ];
 ---
 
-<header class="site-header">
+<header class={`site-header${isHome ? ' site-header--over' : ''}`} data-header>
   <div class="inner">
-    <a class="brand" href={`${base}`}>刘学英</a>
+    <a class="brand" href={`${base}`}>
+      <span class="brand__name">刘学英</span>
+      <span class="brand__en">LIU XUEYING</span>
+    </a>
+
     <nav class="nav" aria-label="主导航">
-      <span class="nav__cursor" aria-hidden="true"></span>
-      {links.map((link) => (
+      {links.map((link, i) => (
         <a
           href={link.href}
           aria-current={path === link.key || (link.key === 'blog' && path.startsWith('posts/')) ? 'page' : undefined}
-        >{link.label}</a>
+        >
+          <span class="nav__num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="nav__sep" aria-hidden="true">/</span>
+          <span class="nav__label">{link.label}</span>
+        </a>
       ))}
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换深浅色" title="切换深浅色">
+
+    <div class="header-meta">
+      <a class="header-mail" href="mailto:2301277093@qq.com">2301277093@qq.com</a>
+      <span class="header-clock" data-clock>CST --:--:--</span>
+    </div>
+
+    <div class="header-actions">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="true" aria-label="切换深浅色" title="切换深浅色">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4"></circle>
         <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
@@ -31,5 +46,28 @@ const links = [
         <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5Z"></path>
       </svg>
     </button>
+
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-panel" aria-label="打开菜单">
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" id="mobile-panel" data-mobile-panel>
+    <div class="mobile-panel__inner">
+      <nav aria-label="移动导航">
+        {links.map((link, i) => (
+          <a href={link.href} aria-current={path === link.key ? 'page' : undefined}>
+            <span class="nav__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="mobile-panel__label">{link.label}</span>
+          </a>
+        ))}
+      </nav>
+      <div class="mobile-panel__meta">
+        <a href="mailto:2301277093@qq.com">2301277093@qq.com</a>
+        <span data-clock>CST --:--:--</span>
+      </div>
+    </div>
   </div>
 </header>
